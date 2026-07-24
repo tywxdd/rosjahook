@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="icon" href="https://rosjahook.cc/triplet.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="rosjahook">
+    <meta property="og:image" content="https://rosjahook.cc/triplet.png">
+    <meta property="og:image:width" content="640">
+    <meta property="og:image:height" content="640">
+    <meta property="og:url" content="https://rosjahook.cc">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#20dfaf">
+    <title>rosjahook</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        #music-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 100000;
+            border: 1px solid #323232;
+            padding: 6px 14px;
+            background: linear-gradient(0deg, #191919, #232323);
+            color: #cccccc;
+            font-family: 'Verdana', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        #music-btn:hover {
+            background: linear-gradient(0deg, #232323, #343434);
+        }
+        #character-img {
+            position: fixed;
+            bottom: 0;
+            right: 3vw;
+            height: 46vh;
+            max-height: 420px;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.6));
+        }
+        #yt-player-wrap {
+            position: fixed;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="music-btn">wloncz muzyke</button>
+
+    <img id="character-img" src="./character.png" alt="tung tung tung sahur">
+
+    <div id="yt-player-wrap">
+        <div id="yt-player"></div>
+    </div>
+
+    <div id="main-content">
+        <div class="ctr">
+            <div class="bg">
+                <div class="items">
+                    <div class="border-light">
+                        <div class="border-dark">
+                            <div class="border-inside">
+                                <div class="container">
+                                    <div class="rainbow-container">
+                                        <div class="rainbow-1"></div>
+                                        <div class="rainbow-2"></div>
+                                        <div class="rainbow-3"></div>
+                                    </div>
+                                    <div id="inside" class="inside">
+                                        <div id="body" class="body ctrd">
+                                            <span class="title">rosjahook.cc</span>
+                                            <div class="links">
+                                                <a href="https://discord.gg/95MwATBgsn" target="_blank" class="button">discord</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let ytPlayer;
+        let playerReady = false;
+        let musicOn = false;
+        const btn = document.getElementById('music-btn');
+
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('yt-player', {
+                height: '0',
+                width: '0',
+                playerVars: {
+                    listType: 'playlist',
+                    list: 'PLn4RZ9MRQ8a216mNM1F4vTcEWIQ7C4MKL',
+                    autoplay: 0
+                },
+                events: {
+                    onReady: function () {
+                        playerReady = true;
+                    }
+                }
+            });
+        }
+
+        btn.addEventListener('click', function () {
+            if (!playerReady) return;
+            if (!musicOn) {
+                ytPlayer.playVideo();
+                musicOn = true;
+                btn.textContent = 'wloncz muzyke';
+            } else {
+                ytPlayer.pauseVideo();
+                musicOn = false;
+                btn.textContent = 'wloncz muzyke';
+            }
+        });
+    </script>
+</body></html>
